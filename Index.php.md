@@ -1,138 +1,237 @@
+# `index.php` Documentation
 
-Search (Press "/" to focus)
+## Overview
 
-# Documentation
-**The following page details Index.php functions** <br>  
-*Author: Reece Edwards*
+- The `index.php` file serves as the entry point for the website. 
+- It handles routing incoming HTTP requests to the appropriate controller functions and views. 
+- This document provides an overview of the file's structure and functionality.
 
-## Functions 
+## Table of Contents
 
-[<u>handleHomeRequest()</u>](#handlehomerequest) : void
-*Handles home page requests*
+- [Routing](#routing)
+- [Functions](#functions)
+    - [`handleHomeRquest()`](#handleHomeRquest)
+    - [`handleAboutUsRequest()`](#handleAboutUsRequest)
+    - [`handleLoginRequest()`](#handleLoginRequest)
+    - [`handleRegisterRequest()`](#handleRegisterRequest)
+    - [`handleLogoutRequest()`](#handleLogoutRequest)
+    - [`handleContactPageRequest()`](#handleContactPageRequest)
+    - [`handle404Request()`](#handle404Request)
+    - [`handleProductPageRequest()`](#handleProductPageRequest)
+    - [`handleProductsPageRequest()`](#handleProductsPageRequest)
+    - [`handleAddToBasketRequest()`](#handleAddToBasketRequest)
+    - [`handleUpdateBasketRequest()`](#handleUpdateBasketRequest)
+    - [`handleBasketPageRequest()`](#handleBasketPageRequest)
+    - [`handleCheckoutPageRequest()`](#handleCheckoutPageRequest)
+    - [`handleCheckoutProcessRequest()`](#handleCheckoutProcessRequest)
+    - [`handleCustomerPageRequest()`](#handleCustomerPageRequest)
+    - [`handleChangePasswordRequest()`](#handleChangePasswordRequest)
+    
 
-[<u>handleAboutUsRequest()</u>](#handleaboutusrequest) : void
-*Handle about us page requests*
 
-[<u>handleLoginRequest()</u>](#handleloginrequest) : void
-*Handle login page requests*
+## Routing
 
-[<u>handleRegisterRequest()</u>](#handleregisterrequest) : void
-*Handle registration page requests*
+- The index.php file employs a simple routing mechanism to direct incoming requests to specific controller functions. 
+- It utilizes the `$_SERVER['REQUEST_URI']` variable to determine the requested URL path and then switches on it to invoke the appropriate handler function.
 
-[<u>handleLogoutRequest()</u>](#handlelogoutrequest) : void
-*Handle logout requests*
 
-[<u>handleContactPageRequest()</u>](#handlecontactpagerequest): void
-*Handle contact page requests*
+### `/` (root route)
+**Displays the home page**
 
-[<u>handle404Request()</u>](#handle404request) : void
-*Handle 404 page requests*
+### `/aboutus`
+**Displays the about us page**
 
-[<u>handleProductPageRequest()</u>](#handleproductpagerequest) : void
-*Handle requests to the product page*
+### `/login`
+**Handles user login requests**
 
-[<u>handleProductsPageRequest()</u>](#handleproductspagerequest) : void
-*Handle requests to the products page*
+- `GET` will display the login page
+- `POST` will attempt to log the user in
+    - Requires `usernameOrEmail` and `password` to be supplied
 
-[<u>handleAddToBasketRequest()</u>](#handleaddtobasketrequest) : void
-*Handle requests to add a product to the basket*
+### `/register`
+**Handles user registration requests**
 
-[<u>handleUpdateBasketRequest()</u>](#handleupdatebasketrequest) : void
-*Handle requests to update the quantity of a product in the basket*
+- `GET` will display the registration page
+- `POST` will attempt to register the user
 
-[<u>handleBasketPageRequest()</u>](#handlebasketpagerequest) : void
-*Handle requests to the basket*
 
-[<u>handleCheckoutPageRequest()</u>](#handlecheckoutpagerequest) : void
-*handle requests to the checkout page*
+### `/logout`
+**Logs out the user**
 
-[<u>handleCheckoutProcessRequest()</u>](#handlecheckoutprocessrequest) : void
-*Handle requests to the checkout process*
+### `/contactpage`
+**Displays the contact page**
 
-[<u>handleCustomerPageRequest()</u>](#handlecustomerpagerequest) : void
-*Handle requests to the customer page*
+### `/basket`
+**Displays the basket page**
 
-[<u>handleChangePasswordRequest()</u>](#handlechangepasswordrequest) : void
-*Handle requests to change the password*
+### `/product?productID=x`
+**Displays individual product page**
 
-## Functions 
+- Requires `productID=x` to be added where x is the ID of a product 
 
-### handleHomeRequest() 
-index.php : 116
+### `/products?category=x`
+**Displays products page and optionally filters by category**
+
+- Optional `category=x` to be added where x is the category of products to be displayed
+
+### `/add-to-basket`
+**Adds a product to the basket**
+
+- `POST` will add a product to the basket
+    - Requires `productID` and `quantity` to be supplied
+
+### `/update-basket`
+**Updates the a product in the basket**
+
+- `POST` will update a product in the basket
+    - Requires `productID` and `quantity` to be supplied
+
+### `/checkout`
+**Displays the checkout page**
+
+### `/checkoutProcess`
+**Handles the checkout process**
+
+### `/orderSuccess`
+**Displays the order success page**
+
+### `/orderFailed`
+**Displays the order failed page**
+
+### `/customer`
+**Displays the customer page**
+
+### `/change-password`
+**Handles the change password process**
+
+- `POST` will change the user's password
+    - Requires `current_password`, `new_password` and `confirm_password` to be supplied
+
+### Default route
+**Displays a 404 error page**
+
+
+## Functions
+
+- The `index.php` file contains a number of functions that are used to handle the routing and rendering of views.
+
+
+
+### `handleHomeRquest()` 
+
 Handles home page requests
-```handleHomeRequest() : void```
 
-### handleAboutUsRequest() 
-index.php : 125
-Handle about us page requests
-```handleAboutUsRequest() : void```
+**Return** `void`
 
-### handleLoginRequest() 
-index.php : 134
-Handle login page requests
-```handleLoginRequest() : void```
 
-### handleRegisterRequest() 
-index.php : 169
-Handle registration page requests
-```handleRegisterRequest() : void```
+### `handleAboutUsRequest()`
 
-### handleLogoutRequest() 
-index.php : 200
-Handle logout requests
-```handleLogoutRequest() : void```
+Handles about us page requests
 
-### handleContactPageRequest() 
-index.php : 210
-Handle contact page requests
-```handleContactPageRequest() : void```
+**Return** `void`
 
-### handle404Request() 
-index.php : 219
-Handle 404 page requests
-```handle404Request() : void```
 
-### handleProductPageRequest() 
-index.php : 229
-Handle requests to the product page
-```handleProductPageRequest() : void```
+### `handleAboutUsRequest()`
 
-### handleProductsPageRequest() 
-index.php : 254
-Handle requests to the products page
-```handleProductsPageRequest() : void```
+Handles about us page requests
 
-### handleAddToBasketRequest() 
-index.php : 277
-Handle requests to add a product to the basket
-```handleAddToBasketRequest() : void```
+**Return** `void`
 
-### handleUpdateBasketRequest() 
-index.php : 309
-Handle requests to update the quantity of a product in the basket
-```handleUpdateBasketRequest() : void```
 
-### handleBasketPageRequest() 
-index.php : 340
-Handle requests to the basket
-```handleBasketPageRequest() : void```
+### `handleLoginRequest()`
 
-### handleCheckoutPageRequest() 
-index.php : 353
-handle requests to the checkout page
-```handleCheckoutPageRequest() : void```
+Handles login page requests
 
-### handleCheckoutProcessRequest() 
-index.php : 374
-Handle requests to the checkout process
-```handleCheckoutProcessRequest() : void```
+**Return** `void`
 
-### handleCustomerPageRequest() 
-index.php : 394
-Handle requests to the customer page
-```handleCustomerPageRequest() : void```
 
-### handleChangePasswordRequest() 
-index.php : 408
-Handle requests to change the password
-```handleChangePasswordRequest() : void```
+### `handleRegisterRequest()`
+
+Handles register page requests
+
+**Return** `void`
+
+
+### `handleLogoutRequest()`
+
+Handles logout requests
+
+**Return** `void`
+
+
+### `handleContactPageRequest()`
+
+Handles contact page requests
+
+**Return** `void`
+
+
+### `handle404Request()`
+
+Handles 404 requests
+
+**Return** `void`
+
+
+### `handleProductPageRequest()`
+
+Handles product page requests
+
+**Return** `void`
+
+
+### `handleProductsPageRequest()`
+
+Handles products page requests
+
+**Return** `void`
+
+
+### `handleAddToBasketRequest()`
+
+Handles add to basket requests
+
+**Return** `void`
+
+
+### `handleUpdateBasketRequest()`
+
+Handles update basket requests
+
+**Return** `void`
+
+
+### `handleBasketPageRequest()`
+
+Handles basket page requests
+
+**Return** `void`
+
+
+### `handleCheckoutPageRequest()`
+
+Handles checkout page requests
+
+**Return** `void`
+
+
+### `handleCheckoutProcessRequest()`
+
+Handles checkout process requests
+
+**Return** `void`
+
+
+### `handleCustomerPageRequest()`
+
+Handles customer page requests
+
+**Return** `void`
+
+
+### `handleChangePasswordRequest()`
+
+Handles change password requests
+
+**Return** `void`
+
