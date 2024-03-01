@@ -2,7 +2,7 @@
 Search (Press "/" to focus)
 
 # Documentation
-**The following page details Index.php functions**
+**The following page details Index.php functions** <br>  
 *Author: Reece Edwards*
 
 ## Functions 
