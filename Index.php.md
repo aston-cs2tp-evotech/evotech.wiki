@@ -3,6 +3,7 @@ Search (Press "/" to focus)
 
 # Documentation
 **The following page details Index.php functions**
+*Author: Reece Edwards*
 
 ## Functions 
 
