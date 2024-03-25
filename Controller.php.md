@@ -776,7 +776,7 @@ Checks if an admin is logged in
 - True if logged in, otherwise false
 
 
-### `UpdateProductDetail()`
+#### `UpdateProductDetail()`
 Updates the specified field of a product in db
 
 *Parameters*
