@@ -431,3 +431,155 @@ Gets all reviews on a product with a certain rating
 
 *return* `array|boolean` 
 - Array of ProductReview objects, or false
+
+
+### Order Functions
+
+#### CreateSafeOrderLine()
+Iterates through every detail from db to ensure every needed key exists
+
+*Parameters*
+- `$details : array`
+  - the array from the db query
+
+*Return* `OrderLine|null` 
+- OrderLine with all required info, or null if failed
+
+
+#### `CreateMultipleSafeOrderLines()`
+Iterates through array to make safe versions of each orderLine
+
+*Parameters*
+- `$details : array`
+  - 2d array of orderLines from db
+
+*return* `array|null` 
+- array of OrderLine objects, or null if no orderLines are "safe"
+
+
+#### `GetAllOrderStatuses()`
+Get all order statuses
+
+*Parameters* N/A
+
+*Return* `array|boolean` 
+- Array of order statuses if success, otherwise false
+
+
+#### `CreateSafeOrder()`
+Iterates through every detail from db to ensure every needed key exists
+
+*Parameters*
+- `$details : array`
+  - the array from the DB query
+
+*Return* `Order|null` 
+- Order with all required info, or null if failed
+
+
+#### `CreateMultipleSafeOrders()`
+Iterates through array to make safe versions of each order
+
+*Parameters*
+- `$details : array`
+  - 2d array of orders from the db
+
+*return* `array|null` 
+- array of Order objects, or null if none can be made "safe"
+
+
+#### `ProductAndQuantityCheck()`
+--INTERNAL USE ONLY-- checks for product to make sure it's all legit
+
+*Parameters*
+- `$productID : int`
+  - the PID of product
+- `$quantity : int`
+  - quantity of product
+
+*Return* `Product|boolean` 
+- Product if succeeded, otherwise false
+
+
+#### `AddProductToBasket()`
+Adds specified product to user's basket
+
+*Parameters*
+- `$productID : int`
+  - PID of the product
+- `$Quantity : int` 
+  - Quantity of the specified product to add to basket.
+
+*Return* `boolean` 
+- True if succeeded, otherwise false
+
+
+#### `ModifyProductQuantityInBasket()
+Changes quantity of specified product in user's basket, a quantity of 0 will delete product from basket
+
+*Parameters*
+- `$productID : int`
+  - PID of prodcut
+- `$quantity : int` 
+  - new quantity
+
+*Return* `boolean` 
+- True if succeeded, otherwise false
+
+
+#### `CheckoutBasket()`
+Checks out the basket (if it exists), of the logged in customer
+
+*Parameters* N/A
+
+*Return* `boolean` 
+- True if succeeded, otherwise false
+
+
+#### `AddOrderLinesToOrder`
+--INTERNAL USE ONLY-- Adds the orderLines to the Order
+
+*Parameters*
+- `$orderLines : array`
+  - array of OrderLines
+- `$basket : Order`
+  - the order to attach the OrderLines to
+
+*Return* `boolean` 
+- True if succeeded, otherwise false
+
+
+#### `GetCustomerBasket()`
+Retrieves the customer's basket
+
+*Parameters* N/A
+
+*Return* `Order|boolean` 
+- Order with every orderLine attached, or false if failed
+
+
+#### `GetPreviousOrders()`
+Retrieves all previous orders for a customer (not incl. basket)
+
+*Parameterrs* N/A
+
+*Return* `array|boolean` 
+- array of Order objects if success, otherwise false
+
+
+#### `CancelOrReturnOrder()`
+Returns stock to product and sets order status to Cancelled or Returned
+
+*Parameters*
+- `$orderID : int`
+  - the unique ID of the order
+- `$status : string`
+  - cancelled or returned
+
+*Return* `boolean` 
+- True if success, otherwise false
+
+
+### Admin Functions
+
+#### .
