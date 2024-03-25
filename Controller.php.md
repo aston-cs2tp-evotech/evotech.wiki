@@ -5,9 +5,93 @@
 - Controller.php contains all the functions used by every other part of the website.
 
 ## Table of Contents
-- [Properties](#properties)
-- [Methods](#methods)
-
+- [`Controller.php` Documentation](#controllerphp-documentation)
+  - [Overview](#overview)
+  - [Table of Contents](#table-of-contents)
+  - [Properties](#properties)
+  - [Methods](#methods)
+    - [Customer \& Main page Functions](#customer--main-page-functions)
+      - [`CheckExists()`](#checkexists)
+      - [`escapeHTML()`](#escapehtml)
+      - [`CreateSafeCustomer()`](#createsafecustomer)
+      - [`CreateSafeAdmin()`](#createsafeadmin)
+      - [`ReLogInUser()`](#reloginuser)
+      - [`CheckLoggedIn()`](#checkloggedin)
+      - [`AttemptLogin()`](#attemptlogin)
+      - [`RegisterUser()`](#registeruser)
+      - [`GetCustomerCount`](#getcustomercount)
+      - [`GetAllCustomers()`](#getallcustomers)
+      - [`UpdateCustomerDetail()`](#updatecustomerdetail)
+      - [`DeleteCustomer()`](#deletecustomer)
+      - [`GetCustomerByID()`](#getcustomerbyid)
+      - [`LogOut()`](#logout)
+    - [Product Functions](#product-functions)
+      - [`CreateSafeProduct()`](#createsafeproduct)
+      - [`CreateSafeProductReview()`](#createsafeproductreview)
+      - [`SortProductImages()`](#sortproductimages)
+      - [`AddProductImagesToProduct()`](#addproductimagestoproduct)
+      - [`GetProductByID()`](#getproductbyid)
+      - [`FilterStockedProducts()`](#filterstockedproducts)
+      - [`GetAllProducts()`](#getallproducts)
+      - [`GetProductCount()`](#getproductcount)
+      - [`GetAllStockedProducts()`](#getallstockedproducts)
+      - [`GetAllCategories()`](#getallcategories)
+      - [`AddCategoryToProduct()`](#addcategorytoproduct)
+      - [`AddCategoriesToProducts()`](#addcategoriestoproducts)
+      - [`GetAllByCategory()`](#getallbycategory)
+      - [`GetAllStockedByCategory()`](#getallstockedbycategory)
+      - [`RemoveProductFromArrayByID()`](#removeproductfromarraybyid)
+      - [`GetRecommendedProducts()`](#getrecommendedproducts)
+      - [`CheckCanLeaveReview()`](#checkcanleavereview)
+      - [`ReviewVarChecks()`](#reviewvarchecks)
+      - [`CreateReview()`](#createreview)
+      - [`UpdateReview()`](#updatereview)
+      - [`DeleteReview()`](#deletereview)
+      - [`GetAllReviewsByCustomer()`](#getallreviewsbycustomer)
+      - [`GetAllReviewsByRating()`](#getallreviewsbyrating)
+    - [Order Functions](#order-functions)
+      - [`CreateSafeOrderLine()`](#createsafeorderline)
+      - [`CreateMultipleSafeOrderLines()`](#createmultiplesafeorderlines)
+      - [`GetAllOrderStatuses()`](#getallorderstatuses)
+      - [`CreateSafeOrder()`](#createsafeorder)
+      - [`CreateMultipleSafeOrders()`](#createmultiplesafeorders)
+      - [`ProductAndQuantityCheck()`](#productandquantitycheck)
+      - [`AddProductToBasket()`](#addproducttobasket)
+      - [`ModifyProductQuantityInBasket()`](#modifyproductquantityinbasket)
+      - [`CheckoutBasket()`](#checkoutbasket)
+      - [`AddOrderLinesToOrder`](#addorderlinestoorder)
+      - [`GetCustomerBasket()`](#getcustomerbasket)
+      - [`GetPreviousOrders()`](#getpreviousorders)
+      - [`CancelOrReturnOrder()`](#cancelorreturnorder)
+    - [Admin Functions](#admin-functions)
+      - [`VerfiyToken()`](#verfiytoken)
+      - [`GetAdminByToken()`](#getadminbytoken)
+      - [`GenerateToken()`](#generatetoken)
+      - [`PruneTokens()`](#prunetokens)
+      - [`RevokeToken()`](#revoketoken)
+      - [`AddAdmin()`](#addadmin)
+      - [`GetAdminByID()`](#getadminbyid)
+      - [`UpdateAdminByAdmin()`](#updateadminbyadmin)
+      - [`GetAllAdmins()`](#getalladmins)
+      - [`GetAllTokens()`](#getalltokens)
+      - [`UpdateCustomerByAdmin()`](#updatecustomerbyadmin)
+      - [`DeleteCustomerByAdmin()`](#deletecustomerbyadmin)
+      - [`DeleteAdminByAdmin()`](#deleteadminbyadmin)
+      - [`GetAllOrders()`](#getallorders)
+      - [`GetOrderByID()`](#getorderbyid)
+      - [`UpdateOrderStatus()`](#updateorderstatus)
+      - [`AttemptAdminLogin()`](#attemptadminlogin)
+      - [`CheckAdminLoggedIn()`](#checkadminloggedin)
+      - [`UpdateProductDetail()`](#updateproductdetail)
+      - [`AddProduct()`](#addproduct)
+      - [`DeleteProduct()`](#deleteproduct)
+      - [`UpdateCustomerInfo()`](#updatecustomerinfo)
+      - [`AddProductImage()`](#addproductimage)
+      - [`UpdateProductImage()`](#updateproductimage)
+      - [`GetAllReviews()`](#getallreviews)
+      - [`GetAllReviewsByProduct()`](#getallreviewsbyproduct)
+      - [`DeleteReviewsByProduct()`](#deletereviewsbyproduct)
+      - [`DeleteReviewsByCustomer()`](#deletereviewsbycustomer)
 
 ## Properties
 - Controller.PHP contains a few global properties
@@ -16,9 +100,10 @@
   - `global $pdo`
 
 ## Methods
+
 ### Customer & Main page Functions
 
-#### CheckExists()
+#### `CheckExists`()
 Check if a variable is safe to evaluate
 
 *Parameters*
@@ -119,7 +204,7 @@ Get all customers in the database
 - Array of customers if success, otherwise false
 
 
-#### UpdateCustomerDetail()
+#### `UpdateCustomerDetail()`
 Updates a specified field in the database for a customer 
 
 *Parameters* 
@@ -237,7 +322,7 @@ Gets every product in the database, regardless of stock
 - Array of products if succeeded, otherwise false
 
 
-#### GetProductCount()
+#### `GetProductCount()`
 Get count of all products in the database
 
 *Parameters* N/A
@@ -379,7 +464,7 @@ Creates a rating for a product
 - Empty if success, otherwise an error message
 
 
-#### `UpdateReview()
+#### `UpdateReview()`
 Updates a rating for a product
 
 *Parameters*
@@ -396,7 +481,7 @@ Updates a rating for a product
 - Empty if success, otherwise an error message
 
 
-#### DeleteReview()
+#### `DeleteReview()`
 Deletes a product review
 
 *Parameters*
@@ -420,7 +505,7 @@ Gets all productReviews by a customer
 - Array of ProductReview objects, or false
 
 
-#### `GetAllReviewsByRating()
+#### `GetAllReviewsByRating()`
 Gets all reviews on a product with a certain rating
 
 *Parameters*
@@ -435,7 +520,7 @@ Gets all reviews on a product with a certain rating
 
 ### Order Functions
 
-#### CreateSafeOrderLine()
+#### `CreateSafeOrderLine()`
 Iterates through every detail from db to ensure every needed key exists
 
 *Parameters*
@@ -514,7 +599,7 @@ Adds specified product to user's basket
 - True if succeeded, otherwise false
 
 
-#### `ModifyProductQuantityInBasket()
+#### `ModifyProductQuantityInBasket()`
 Changes quantity of specified product in user's basket, a quantity of 0 will delete product from basket
 
 *Parameters*
