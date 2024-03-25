@@ -582,4 +582,320 @@ Returns stock to product and sets order status to Cancelled or Returned
 
 ### Admin Functions
 
-#### .
+#### `VerfiyToken()`
+Check API Token validity & attempt to generate token if expired recently
+
+*Parametrs*
+- `$token : string`
+  - API token
+
+*Return* `string|boolean` 
+- Token if valid, otherwise false
+
+
+#### `GetAdminByToken()`
+Retrieves the Admin object related to a token
+
+*Parameters*
+- `$token : string`
+  - the token to check
+
+*Return* `Admin|boolean` 
+- Admin object if success, otherwise false
+
+
+#### `GenerateToken()`
+Create a token
+
+*Parameters*
+- `$adminID : int`
+  - The admin to associate to (defaults to $_SESSION["adminID"])
+- `$expiry : DateTime`
+  - The expiry time for the token (defaults to now+20mins)
+- `$name : string`
+  - The name for token access type
+
+*Return* `string` 
+- The token, or an empty string if failed
+
+
+#### `PruneTokens()`
+Checks all tokens, and deletes ones that have expired more than 5 mins ago
+
+*Parameters* N/A
+
+*Return* N/A
+
+
+#### `RevokeToken()`
+Deletes token from database
+
+*Parameters*
+- `$token : string`
+  - the token to remove
+
+*Return* `boolean`
+- True if succeeded, otherwise false
+
+
+#### `AddAdmin()`
+Add an admin to the database
+
+*Parameters*
+- `$details : array`
+  - Associative array containing key as field to update and value as new value
+
+*Return* `string`
+- Empty if success, otherwise a string to indicate where it failed
+
+
+#### `GetAdminByID()`
+Get Admin by their ID
+
+*Parameters*
+- `$adminID : int`
+  - ID of the admin
+
+*Return* N/A
+
+
+#### `UpdateAdminByAdmin()`
+Update the details of an admin by an admin
+
+*Parameters*
+- `$details : array`
+  - Associative array containing key as field to update and value as new value
+
+*Return* `string` 
+- Empty if success, otherwise a string to indicate where it failed
+
+
+#### `GetAllAdmins()`
+Get all admins in the database
+
+*Parameters* N/A
+
+*Return* `array|boolean` 
+- Array of admins if success, otherwise false
+
+
+#### `GetAllTokens()`
+Get all api tokens in the database
+
+*Parameters* N/A
+
+*Return* `array|boolean`
+- Array of tokens if success, otherwise false
+
+
+#### `UpdateCustomerByAdmin()`
+Update Customer details by admin
+
+*Parameters*
+- `$details : array` 
+  - Associative array containing key as field to update and value as new value
+
+*Return* `string` 
+- Empty if success, otherwise a string to indicate where it failed
+
+
+#### `DeleteCustomerByAdmin()`
+Deletes a customer from the database by their ID if there are no orders associated with them
+
+*Parameters*
+- `$customerID : int` 
+  - The ID of the customer
+
+*Return* `string` 
+- Empty if success, otherwise a string to indicate where it failed
+
+
+#### `DeleteAdminByAdmin()`
+Delete an admin from the database by their ID
+
+*Parameters*
+- `$adminID : int` 
+  - The ID of the admin
+
+*Return* `string` 
+- Empty if success, otherwise a string to indicate where it failed
+
+
+#### `GetAllOrders()`
+Retrieves all orders, with orderLines attached
+
+*Parameters* N/A
+
+*Return* `array|boolean` 
+- array of Order objects if success, otherwise false
+
+
+#### `GetOrderByID()`
+Retrieves an order by orderID
+
+*Parameters*
+- `$orderID : int` 
+  - The ID of the order
+
+*Return* `Order|boolean` 
+- Order object if success, otherwise false
+
+
+#### `UpdateOrderStatus()`
+Updates the status of an order
+
+*Parameters*
+- `$orderID : int` 
+  - The ID of the order
+- `$newStatusID : int`
+  - The new status ID of the order
+
+*Return* `boolean` 
+- True if succeeded, otherwise false
+
+
+#### `AttemptAdminLogin()`
+Attempts to log in an admin with the supplied credentials, storing it in $_SESSION
+
+*Parameters*
+- `$user : string` 
+  - Admin's username
+- `$pass : string` 
+  - Admin's password
+
+*Return* `string` 
+- Empty if success, otherwise false
+
+
+#### `CheckAdminLoggedIn()`
+Checks if an admin is logged in
+
+*Parameters* N/A
+
+*Return* `boolean` 
+- True if logged in, otherwise false
+
+
+### `UpdateProductDetail()`
+Updates the specified field of a product in db
+
+*Parameters*
+- `$productID : int`
+  - the ID of the product to update
+- `$field : string`
+  - the field to update
+- `$value : mixed`
+  - the value to change to
+
+*Return* `string` 
+- Empty if success, otherwise an err message
+
+
+#### `AddProduct()`
+Add a product to the database
+
+*Parameters*
+- `$details : array`
+  - array with all necessary info
+
+*Return* `string` 
+- empty if success, otherwise false
+
+
+#### `DeleteProduct()`
+Deletes the specified product from db only if no orders are associated with it
+
+*Parameters*
+- `$productID : int`
+  - the product to delete
+
+*Return* `string` 
+- empty if success, otherwise false
+
+
+#### `UpdateCustomerInfo()`
+Update the specified field in a customer's details
+
+*Parameter*
+- `$customerID : int`
+  - the ID of the customer
+- `$field : string` 
+  - the field to update
+- `$value : mixed` 
+  - the new value for the field
+
+*Return* `string` 
+- Empty if success, otherwise false
+
+
+#### `AddProductImage()`
+Add an image to the product
+
+*Parameters*
+- `$productID : int`
+  - The ID of the product
+- `$fileName : string`
+  - The name of the file
+- `$mainImage : boolean`
+  - Whether the image is the main image
+
+*Return* `string` 
+- Empty if success, otherwise false
+
+
+#### `UpdateProductImage()`
+Update Image for a product
+
+*Parameters*
+- `$productID : int`
+  - The ID of the product
+- `$fileName : string`
+  - The name of the file
+- `$mainImage : boolean`
+  - Whether the image is the main image
+
+*Return* `string` 
+- Empty if success, otherwise false
+
+
+#### `GetAllReviews()`
+Gets all productReviews
+
+*Parameters* N/A
+
+*Return* `array|boolean` 
+- Array of ProductReview objects, or false
+
+
+#### `GetAllReviewsByProduct()`
+Gets all reviews on a product
+--API USE ONLY, PRODUCTS HAVE ALL REVIEWS ATTACHED--
+
+*Parameters*
+- `$productID : int`
+  - the ID of the product
+
+*Return* `array|boolean` 
+- Array of ProductReview objects, or false
+
+
+#### `DeleteReviewsByProduct()`
+Deletes all reviews associated with a product
+
+*Parameters*
+- `$productID : int`
+  - the products ID
+
+*Return* `boolean` 
+- True if success, otherwise false
+
+
+#### `DeleteReviewsByCustomer()`
+Deletes all reviews associated with a customer
+
+*Paramters*
+- `$customerID : int`  
+  - The customer's ID
+
+*Return* `boolean` 
+- True if success, otherwise false
