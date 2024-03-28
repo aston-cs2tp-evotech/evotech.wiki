@@ -19,6 +19,19 @@ The website contains a variety of files pertaining to the API and how its utiliz
     - [`/api/deleteProductReviews`](#apideleteproductreviews)
     - [`/api/deleteReview`](#apideletereview)
     - [`/api/editAdmin`](#apieditadmin)
+    - [`/api/editCustomer`](#apieditcustomer)
+    - [`/api/editProduct`](#apieditproduct)
+    - [`/api/editReview`](#apieditreview)
+    - [`/api/getAdmin`](#apigetadmin)
+    - [`/api/getAllReviews`](#apigetallreviews)
+    - [`/api/getCustomer`](#apigetcustomer)
+    - [`/api/getCustomerReviews`](#apigetcustomerreviews)
+    - [`/api/getProduct`](#apigetproduct)
+    - [`/api/getProductReviews`](#apigetproductreviews)
+    - [`/api/refreshToken`](#apirefreshtoken)
+    - [`/api/returnOrder`](#apireturnorder)
+    - [`/api/revokeToken`](#apirevoketoken)
+    - [`/api/updateOrderStatus`](#apiupdateorderstatus)
 
 
 ## API Endpoints
@@ -289,7 +302,7 @@ Gets a specific admin from the database
 
 *Responses*
 - `418`
-  - "echo json_encode(array("message" => "adminID not specified"))"
+  - adminID not specified
 
 
 ### `/api/getAllReviews`
@@ -317,7 +330,7 @@ Gets a specific customer
 
 *Responses*
 - `418`
-  - "echo json_encode(array("message" => "customerID not specified"))"
+  - customerID not specified
 
 
 ### `/api/getCustomerReviews`
@@ -334,3 +347,99 @@ Gets reviews from a specific customer
 - `418`
   - Customer ID not specified
   - Error Retrieving reviews
+
+
+### `/api/getProduct`
+`POST` to `getProduct`
+Gets a specific product
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `productID`
+  - The Product ID
+
+*Responses*
+- `418`
+  - productID not specified
+
+
+### `/api/getProductReviews`
+`POST` to `getProductReviews`
+Gets all reviews from a specific product
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `productID`
+  - The Product ID
+
+*Responses*
+- `418`
+  - Product ID not specified
+  - Error retrieving reviews
+
+
+### `/api/refreshToken`
+`POST` to `refreshToken`
+Refreshes a specific token
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+
+*Responses*
+- Invalid token specified
+
+
+### `/api/returnOrder`
+`POST` to `returnOrder`
+returns a specific order
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `OrderID`
+  - The specific order ID
+
+*Responses*
+- `418`
+  - Order ID not speciifed
+  - Error returning order
+
+
+### `/api/revokeToken`
+`POST` to `revokeToken
+Revokes a specific token
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `removalToken`
+  - The specific token to be revoked
+
+*Responses*
+- `418`
+  - removalToken not specified
+  - Error revoking token
+
+
+### `/api/updateOrderStatus`
+`POST` to `updateOrderStatus`
+Updates an order status
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `orderID`
+  - the order ID
+- `newStatusID`
+  - the new status ID
+
+*Responses*
+- `418`
+  - key not specified
+- `404`
+  - Order not found
+- `500`
+  - status update failed
