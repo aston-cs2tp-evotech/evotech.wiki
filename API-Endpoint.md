@@ -159,3 +159,22 @@ Deletes all reviews from a certain product
 - `400`
   - Product ID not specified
   - Error deleting reviews
+
+
+### `/api/deleteReview`
+`POST` to `deleteReview`
+Deletes a review from a specified product
+
+*Requires*
+- `Token` 
+  - Generated Token from the Admin Panel
+- `productID`
+  - The ID of the product
+- `customerID`
+  - the ID of the customer
+
+*Responses*
+- `418`
+  - Customer ID not specified
+  - Product ID not specified
+  - Database error deleting review
