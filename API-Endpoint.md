@@ -13,12 +13,12 @@ The website contains a variety of files pertaining to the API and how its utiliz
 This adds a new admin to the database
 
 *Requires*
-- `$adminUsername`
+- `adminUsername`
   - The username of the admin
-- `$adminPassowrd`
+- `adminPassowrd`
   - The password of the admin
-- `$token`
-  - Authentication token
+- `Token`
+  - Generated Token from the Admin Panel
 
 *Respones* N/A
 
@@ -28,18 +28,18 @@ This adds a new admin to the database
 This adds a new product to the database
 
 *Requires*
-- `$productName`
+- `productName`
   - The name of the product
-- `$productPrice`
+- `productPrice`
   - The price of the product
-- `$productStock`
+- `productStock`
   - The amount of stock of the product
-- `$productDescription`
+- `productDescription`
   - The product description
-- `$productCategory`
+- `productCategory`
   - What category is the product in
-- `$Token`
-  - The authentication token
+- `Token`
+  - Generated Token from the Admin Panel
 
 *Response* N/A
 
@@ -49,14 +49,14 @@ This adds a new product to the database
 This adds a new token to the database
 
 *Requires*
-- `$tokenName`
+- `tokenName`
   - the name of the token
-- `$tokenAdmin`
+- `tokenAdmin`
   - Which admin the token is associated with
-- `$tokenExp`
+- `tokenExp`
   - The expiry date of the token
-- `$token"
-  - The authentication token
+- `Token"
+  - Generated Token from the Admin Panel
 
 *Responses*
 - `418`
@@ -70,10 +70,10 @@ This adds a new token to the database
 cancels a current order
 
 *Requires*
-- `$orderID`
-  - the order ID
-- `$token$
-  - the authentication token
+- `orderID`
+  - The order ID
+- `Token`
+  - Generated Token from the Admin Panel
 
 *Responses*
 - `418`
@@ -86,10 +86,10 @@ cancels a current order
 Deletes an admin from the database
 
 *Requires*
-- `$adminID`
-  - the id of the admin to be deleted
-- `$token` 
-  - the authentication token
+- `adminID`
+  - The id of the admin to be deleted
+- `Token` 
+  - Generated Token from the Admin Panel
 
 *Response*
 - `400`
@@ -102,12 +102,60 @@ Deletes an admin from the database
 Deletes a customer from the database
 
 *Requires*
-- `$token` 
-  - the authentication token
+- `Token` 
+  - Generated Token from the Admin Panel
 - `customerID`
-  - the ID of the customer
+  - The ID of the customer
 
 *Response*
 - `400`
   - "Customer ID not specified"
   - "echo `$message`"
+
+
+### `/api/deleteCustomerReviews`
+`POST` to `deleteCustomerReviews`
+Deletes all reviews of a certain customer
+
+*Requires*
+- `Token` 
+  - Generated Token from the Admin Panel
+- `customerID`
+  - The ID of the customer
+
+*Responses*
+- `418`
+  - Customer ID not specified
+  - Error deleting reviews
+
+
+### `/api/deleteProduct`
+`POST` TO `deleteProduct`
+Deletes a product from the database
+
+*Requires* 
+- `Token` 
+  - Generated Token from the Admin Panel
+- `productID`
+  - The ID of the product
+
+*Responses*
+- `400`
+  - Product ID not specified
+  - "echo $message"
+
+
+### `/api/deleteProductReviews`
+`POST` to `deleteProductReviews`
+Deletes all reviews from a certain product
+
+*Requires*
+- `Token` 
+  - Generated Token from the Admin Panel
+- `productID`
+  - The ID of the product
+
+*Responses*
+- `400`
+  - Product ID not specified
+  - Error deleting reviews
