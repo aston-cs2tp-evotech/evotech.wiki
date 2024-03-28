@@ -4,6 +4,21 @@
 The website contains a variety of files pertaining to the API and how its utilized within the website
 
 ## Table of Contents
+- [`API Endpoint` Documentation](#api-endpoint-documentation)
+  - [Overview](#overview)
+  - [Table of Contents](#table-of-contents)
+  - [API Endpoints](#api-endpoints)
+    - [`/api/addAdmin`](#apiaddadmin)
+    - [`/api/addProduct`](#apiaddproduct)
+    - [`/api/AddToken`](#apiaddtoken)
+    - [`/api/cancelOrder`](#apicancelorder)
+    - [`/api/deleteAdmin`](#apideleteadmin)
+    - [`/api/deleteCustomer`](#apideletecustomer)
+    - [`/api/deleteCustomerReviews`](#apideletecustomerreviews)
+    - [`/api/deleteProduct`](#apideleteproduct)
+    - [`/api/deleteProductReviews`](#apideleteproductreviews)
+    - [`/api/deleteReview`](#apideletereview)
+    - [`/api/editAdmin`](#apieditadmin)
 
 
 ## API Endpoints
