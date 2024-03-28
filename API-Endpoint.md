@@ -178,3 +178,20 @@ Deletes a review from a specified product
   - Customer ID not specified
   - Product ID not specified
   - Database error deleting review
+
+
+### `/api/editAdmin`
+`POST` to `editAdmin`
+Edits an existing admin within the database
+
+*Requires*
+- `Token` 
+  - Generated Token from the Admin Panel
+- `adminID`
+  - the ID of the admin
+- `adminUsername`
+  - the username of the admin
+- `adminPassword`
+  - the password of the admin
+
+*Responses* N/A
