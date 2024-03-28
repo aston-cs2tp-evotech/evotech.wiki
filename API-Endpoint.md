@@ -43,12 +43,12 @@ This adds a new admin to the database
 *Requires*
 - `adminUsername`
   - The username of the admin
-- `adminPassowrd`
+- `adminPassword`
   - The password of the admin
 - `Token`
   - Generated Token from the Admin Panel
 
-*Respones* N/A
+*Responses* N/A
 
 
 ### `/api/addProduct`
@@ -404,7 +404,7 @@ returns a specific order
 
 *Responses*
 - `418`
-  - Order ID not speciifed
+  - Order ID not specified
   - Error returning order
 
 
