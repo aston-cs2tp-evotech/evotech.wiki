@@ -287,6 +287,50 @@ Gets a specific admin from the database
 - `adminID`
   - The ID of the admin
 
-*Resposnes*
+*Responses*
 - `418`
   - "echo json_encode(array("message" => "adminID not specified"))"
+
+
+### `/api/getAllReviews`
+`POST` to `getAllReviews`
+Gets all the reviews
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+
+*Responses*
+- `418`
+  - Error retrieving reviews
+
+
+### `/api/getCustomer`
+`POST` to `getCustomer`
+Gets a specific customer
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `CustomerID`
+  - the ID of the customer
+
+*Responses*
+- `418`
+  - "echo json_encode(array("message" => "customerID not specified"))"
+
+
+### `/api/getCustomerReviews`
+`POST` to `getCustomerReviews`
+Gets reviews from a specific customer
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `customerID`
+  - the ID of the customer
+
+*Responses*
+- `418`
+  - Customer ID not specified
+  - Error Retrieving reviews
