@@ -260,6 +260,8 @@ Edits an existing product on the database
 Edits a specific review for a product
 
 *Requires*
+- `Token`
+  - Generated Token from the Admin Panel
 - `prodID`
   - The product ID
 - `custID`
@@ -273,3 +275,18 @@ Edits a specific review for a product
 - `418`
   - Customer ID not specified [Repeated for all variables]
   - "echo $err"
+
+
+### `/api/getAdmin`
+`POST` to `getAdmin`
+Gets a specific admin from the database
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `adminID`
+  - The ID of the admin
+
+*Resposnes*
+- `418`
+  - "echo json_encode(array("message" => "adminID not specified"))"
