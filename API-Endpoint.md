@@ -251,3 +251,25 @@ Edits an existing product on the database
   - The description of the product
 - `productCategory`
   - The category of the product
+
+*Responses* N/A
+
+
+### `/api/editReview`
+`POST` to `editReview`
+Edits a specific review for a product
+
+*Requires*
+- `prodID`
+  - The product ID
+- `custID`
+  - The customer ID
+- `rating`
+  - The rating for the review
+- `review`
+  - The review itself
+
+*Responses* 
+- `418`
+  - Customer ID not specified [Repeated for all variables]
+  - "echo $err"
