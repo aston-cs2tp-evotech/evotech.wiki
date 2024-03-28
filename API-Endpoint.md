@@ -210,3 +210,23 @@ Edits an existing admin within the database
   - the password of the admin
 
 *Responses* N/A
+
+
+### `/api/editCustomer`
+`POST` to `editCustomer`
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `customerID`
+  - The ID of the customer
+- `customerUsername`
+  - The username of the customer
+- `customerEmail`
+  - The email of the customer
+- `customerAddress`
+  - The address of the customer
+- `custommerPassword`
+ - The password of the customer [misspelt in code]
+
+*Responses* N/A
