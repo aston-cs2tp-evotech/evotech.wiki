@@ -227,6 +227,27 @@ Edits an existing admin within the database
 - `customerAddress`
   - The address of the customer
 - `custommerPassword`
- - The password of the customer [misspelt in code]
+  - The password of the customer [misspelt in code]
 
 *Responses* N/A
+
+
+### `/api/editProduct`
+`POST` to `editProduct`
+Edits an existing product on the database
+
+*Requires*
+- `Token`
+  - Generated Token from the Admin Panel
+- `productID`
+  - The product ID
+- `productName` 
+  - The product name
+- `productPrice`
+  - The product price
+- `productStock`
+  - The current stock of the product
+- `ProductDescription`
+  - The description of the product
+- `productCategory`
+  - The category of the product
