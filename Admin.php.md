@@ -5,13 +5,29 @@
 - Admin.php handles various functionality relating to managing administrator details.
 
 ## Table of Contents
-- [Properties](#properties)
-- [Methods](#methods)
-  - [`__construct()`](#__construct)
-  - [`addAdmin()`](#addadmin)
-  - [`getAdminByUID()`](#getadminbyuid)
-  - [`getAdminByUsername()`](#getadminbyusername)
-  - [`updateAdmin()`](#updateadmin)
+- [`Admin.php` Documentation](#adminphp-documentation)
+  - [Overview](#overview)
+  - [Table of Contents](#table-of-contents)
+  - [Properties](#properties)
+    - [`$database`](#database)
+  - [Methods](#methods)
+  - [Admin Model](#admin-model)
+    - [`__construct()`](#__construct)
+    - [`addAdmin()`](#addadmin)
+    - [`getAdminByUID()`](#getadminbyuid)
+    - [`getAdminByUsername()`](#getadminbyusername)
+    - [`updateAdmin()`](#updateadmin)
+  - [Admin](#admin)
+    - [`__construct()`](#__construct-1)
+    - [`getUID()`](#getuid)
+    - [`setUID()`](#setuid)
+    - [`getUsername()`](#getusername)
+    - [`setUsername()`](#setusername)
+    - [`getPasswordHash()`](#getpasswordhash)
+    - [`setPasswordHash()`](#setpasswordhash)
+    - [`getCreatedAt()`](#getcreatedat)
+    - [`setCreatedAt()`](#setcreatedat)
+    - [`getUpdatedAt()`](#getupdatedat)
 
 
 ## Properties
@@ -26,7 +42,7 @@
 ## Methods
 - Admin.php contains a variety of methods used to provide functionality to the website.
 
-
+## Admin Model
 
 ### `__construct()`
 Constructs the admin model and connects the database.
@@ -82,3 +98,98 @@ Update an admin's details.
 
 **Return** `bool`
 - True if the update was successful, false otherwise.
+
+## Admin
+
+### `__construct()`
+Admin constructor.
+
+*Parameters*
+- `$adminData : array`
+  - The admin details.
+
+*Return* N/A
+
+
+### `getUID()`
+Get the admin's unique identifier.
+
+*Parameters* N/A
+
+*Return* `int`
+- The admin's unique identifier.
+
+
+### `setUID()` 
+Set the admin's unique identifier.
+
+*Parameters*
+- `$adminID : int`
+  - The admin's unique identifier
+
+*Returns* N/A
+
+
+### `getUsername()`
+Get the admin's username.
+
+*Parameters* N/A
+
+*Returns* `string`
+- The admin's username.
+
+
+### `setUsername()`
+Set the admin's username.
+
+*Parameters*
+- `$username : string`
+  - The admin username.
+
+*Returns* N/A
+
+
+### `getPasswordHash()`
+Get the admin's password hash.
+
+
+*Parameters* N/A
+
+*Returns* `string`
+- The admin's password hash.
+
+
+### `setPasswordHash()`
+Set the admin's password hash.
+
+*Parameters*
+- `$passwordHash : string`
+  - The admin's password hash.
+
+*Return* N/A
+
+
+### `getCreatedAt()`
+Get the admin's creation date.
+
+*Parameters* N/A
+
+*Returns* `string` 
+- The admin's creation date.
+
+
+### `setCreatedAt()`
+Set the admin's creation date.
+
+*Parameters*
+- `$createdAt : string`
+  - The admin's creation date.
+
+
+### `getUpdatedAt()`
+Get the admin's last update date.
+
+*Parameters* N/A
+
+*Return* `string` 
+- The admin's last update date.
