@@ -29,7 +29,7 @@
     - [`updateOrderStatus()`](#updateorderstatus)
   - [Order Line](#order-line)
     - [`__construct()`](#__construct-1)
-    - [getProductID()](#getproductid)
+    - [`getProductID()`](#getproductid)
     - [`setProductID()`](#setproductid)
     - [`getProductName()`](#getproductname)
     - [`setProductName()`](#setproductname)
@@ -271,7 +271,7 @@ Construct a new OrderLine with an associated array
 *Return* N/A
 
 
-### getProductID()
+### `getProductID()`
 Get the ProductID of the OrderLine.
 
 *Parameters* N/A
