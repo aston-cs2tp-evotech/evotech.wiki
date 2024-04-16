@@ -12,7 +12,7 @@ This wiki contains documentation for all the backend files and API endpoint code
 - Index
 - Api folder
 
-## Page links
+### Page links
 - [HomePage](https://github.com/aston-cs2tp-evotech/evotech/wiki)
   - [Index](https://github.com/aston-cs2tp-evotech/evotech/wiki/index.php)  
   - Models
